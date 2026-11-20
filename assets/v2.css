@@ -320,3 +320,87 @@ a.blick__wert:hover { text-decoration: underline; text-decoration-thickness: 3px
   .rufleiste { display: inline-flex; position: fixed; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 50; align-items: center; gap: 0.5rem; min-height: 3.25rem; padding: 0.5rem 1.25rem; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; border-radius: 999px; border: 3px solid var(--bg); }
   .rufleiste .nr { display: none; }
 }
+
+/* =================================================================
+   Tischreservierung (Demo). Ohne Skript sind die Knöpfe ausgeblendet,
+   dann bleibt das Telefon.
+   ================================================================= */
+.nur-vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) [data-reservar] { display: none !important; }
+.knopf--zweit { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.knopf--zweit:hover { filter: none; background: rgba(127, 127, 127, 0.14); }
+.knopf--tinte-zweit { background: transparent; color: var(--field-ink); box-shadow: inset 0 0 0 2px currentColor; display: inline-flex; align-items: center; gap: 0.6em; min-height: 3.25rem; padding: 0.85rem 1.6rem; font: 600 var(--text)/1 "Figtree", sans-serif; text-decoration: none; border-radius: 999px; }
+.fam-plakat .knopf--tinte-zweit { border-radius: 0; }
+.abriss__ruf { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.verweis--knopf { background: none; border: 0; padding: 0.4rem 0; color: inherit; font: 600 var(--text)/1.3 "Figtree", sans-serif; text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 2px; cursor: pointer; }
+.blick .verweis--knopf { margin-top: 0.25rem; }
+.handyleiste { display: none; }
+
+.res { width: min(44rem, calc(100vw - 2rem)); max-height: min(92dvh, 56rem); padding: 0; border: 0; border-radius: 0; background: var(--bg); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.res::backdrop { background: rgba(8, 8, 10, 0.68); }
+.res[open] { animation: res-auf 0.45s var(--schwung); }
+@keyframes res-auf { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.res__form { display: grid; }
+.res__kopf { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem) 1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; }
+.res__wo { grid-column: 1; font-weight: 600; color: var(--muted); }
+.res__kopf h2 { grid-column: 1; font-size: var(--mitte); }
+.res__zu { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.75rem; line-height: 1; cursor: pointer; }
+
+.res__schritte { grid-column: 1 / -1; list-style: none; display: flex; gap: 0.5rem; margin: 1rem 0 0; padding: 0; }
+.res__schritte li { flex: 1; padding-top: 0.6rem; border-top: 4px solid var(--surface); color: var(--muted); font-size: var(--klein); font-weight: 600; }
+.res__schritte li[aria-current="step"] { border-color: var(--accent); color: var(--ink); }
+.res__teil { padding: 0.5rem clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 1.75rem; }
+.res__teil[hidden] { display: none; }
+.res__teil:focus { outline: none; }
+.res__feld { border: 0; margin: 0; padding: 0; min-width: 0; }
+.res__feld legend { font-weight: 600; margin-bottom: 0.75rem; padding: 0; }
+.res__tage { display: flex; gap: 0.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0.25rem 0.25rem 0.75rem; margin: -0.25rem; }
+.res__tag { flex: 0 0 auto; scroll-snap-align: start; width: 4.75rem; min-height: 6rem; display: grid; justify-items: center; align-content: center; gap: 0.2rem; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; font: 600 var(--klein)/1.1 "Figtree", sans-serif; transition: background-color 0.15s, transform 0.2s var(--schwung); touch-action: manipulation; }
+.res__tag-nr { font-family: var(--display); font-weight: var(--display-gewicht); font-size: 2rem; line-height: 1; }
+.res__tag-mo { color: var(--muted); font-weight: 400; }
+.res__tag:hover:not(:disabled) { transform: translateY(-2px); }
+.res__tag:disabled { cursor: not-allowed; opacity: 0.55; background: transparent; box-shadow: inset 0 0 0 2px var(--surface); }
+.res__zaehler { display: inline-flex; align-items: center; gap: 1rem; }
+.res__plusminus { width: 3.25rem; height: 3.25rem; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; touch-action: manipulation; }
+
+.res__plusminus:disabled { opacity: 0.4; cursor: not-allowed; }
+.res__zahl { min-width: 2.5ch; text-align: center; font-family: var(--display); font-weight: var(--display-gewicht); font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.res__zeiten { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.5rem; }
+.res__zeit { min-height: 3rem; border: 0; background: var(--surface); color: var(--ink); font: 600 var(--text)/1 "Figtree", sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; transition: background-color 0.15s; }
+
+.res__notiz { margin-top: 0.75rem; max-width: 46ch; }
+.res__fehler { color: inherit; font-weight: 600; min-height: 0; }
+.res__fehler:not(:empty) { padding: 0.5rem 0.75rem; background: var(--field); color: var(--field-ink); }
+.fam-kino .res__fehler:not(:empty) { background: var(--accent); color: var(--accent-ink); }
+.res__taten { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; bottom: 0; z-index: 2; background: var(--bg); padding: 0.85rem 0 0.25rem; }
+.fam-kino .res__taten { background: var(--surface); }
+.res__taten .knopf { margin-left: auto; }
+.res__auswahl { font-family: var(--display); font-weight: var(--display-gewicht); letter-spacing: var(--display-spur); font-size: var(--lead); line-height: 1.2; }
+.res__eingaben { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
+.res__eingabe { display: grid; gap: 0.4rem; align-content: start; }
+.res__eingabe--breit { grid-column: 1 / -1; }
+.res__eingabe label { font-weight: 600; }
+.res__eingabe input, .res__eingabe textarea { width: 100%; min-height: 3.25rem; padding: 0.75rem 0.9rem; border: 2px solid transparent; border-radius: 0; background: var(--surface); color: var(--ink); font: 400 var(--text)/1.4 "Figtree", sans-serif; }
+.res__eingabe input:focus-visible, .res__eingabe textarea:focus-visible { outline: none; border-color: var(--accent); }
+.res__eingabe [aria-invalid="true"] { border-color: currentColor; }
+.res__danke { font-size: var(--kopf); }
+.res__zusammen { font-family: var(--display); font-weight: var(--display-gewicht); letter-spacing: var(--display-spur); font-size: var(--mitte); line-height: 1.15; }
+.res__demo { padding: 1rem 1.1rem; background: var(--surface); max-width: 52ch; }
+.res :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fam-kino .res, .fam-kino .res__kopf { background: var(--surface); }
+.fam-kino .res__tag, .fam-kino .res__zeit, .fam-kino .res__plusminus, .fam-kino .res__zu, .fam-kino .res__eingabe input, .fam-kino .res__eingabe textarea, .fam-kino .res__demo { background: var(--bg); }
+/* Zustände zuletzt und mit .res davor, damit keine Familienfarbe sie überstimmt */
+.res .res__tag[aria-pressed="true"], .res .res__zeit[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.res .res__tag[aria-pressed="true"] .res__tag-mo { color: inherit; }
+.res .res__zeit:hover:not([aria-pressed="true"]), .res .res__plusminus:hover:not(:disabled), .res .res__zu:hover { background: var(--ink); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .res[open] { animation: none; } }
+
+@media (max-width: 40rem) {
+  .res { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; }
+  .res__eingaben { grid-template-columns: 1fr; }
+  .res__taten { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+  .handyleiste { display: block; position: fixed; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 50; }
+  .handyleiste__res { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.5rem 1.4rem; border: 3px solid var(--bg); border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 var(--text)/1 "Figtree", sans-serif; cursor: pointer; touch-action: manipulation; }
+  .handyleiste__tel { display: none; }
+  .res-offen .handyleiste { display: none; }
+}
