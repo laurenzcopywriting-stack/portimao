@@ -143,6 +143,23 @@
         von: { yPercent: 70, opacity: 0 }, bis: { yPercent: 0, opacity: 1 }, stagger: 0.06, gegen: 'fuss-text' }
     ];
 
+    /* Arade: durch die gekachelte Tür hinein. Die Tür wächst, bis ihre Öffnung den Bildschirm füllt;
+       gegen: der Text weicht nach links aus. */
+    var portal = document.querySelector('[data-portal]');
+    if (portal) {
+      var tor = portal.querySelector('[data-portal-tor]'), tuer = portal.querySelector('.portal__tuer');
+      var ptext = portal.querySelector('.held__text');
+      if (frei([tor, ptext], 'portal').length === 2) {
+        var faktor = function () {
+          var r = tuer.getBoundingClientRect();
+          return Math.max(window.innerWidth / r.width, window.innerHeight / r.height) * 1.08;
+        };
+        gsap.timeline({ scrollTrigger: { trigger: portal, start: 'top top', end: '+=110%', pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } })
+          .to(tor, { scale: faktor, ease: 'power1.in', duration: 1 }, 0)
+          .to(ptext, { xPercent: -40, opacity: 0, ease: 'none', duration: 0.6 }, 0);
+      }
+    }
+
     SZENEN.forEach(function (s) {
       var driver = document.querySelector(s.driver);
       if (!driver) return;
@@ -221,6 +238,15 @@
       gsap.fromTo(el, { y: 26, opacity: 0 }, { y: 0, opacity: 1, ease: 'none',
         scrollTrigger: { trigger: el, start: 'top 94%', end: 'top 68%', scrub: 0.6 } });
     });
+
+    /* Arade: die Jahreszahl läuft beim Scrollen von heute zurück auf 1929 */
+    var jahr = document.querySelector('[data-jahr]');
+    if (jahr) {
+      var ziel = parseInt(jahr.dataset.jahr, 10), heute = new Date().getFullYear(), j = { v: heute };
+      jahr.textContent = heute;
+      gsap.to(j, { v: ziel, ease: 'none', scrollTrigger: { trigger: '.geschichte', start: 'top 75%', end: 'center 45%', scrub: 0.4 },
+        onUpdate: function () { jahr.textContent = Math.round(j.v); } });
+    }
 
     /* Einstieg der Überschrift: das einzige, was nicht am Scroll hängt */
     gsap.fromTo('.held__titel .wort', { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07, delay: 0.15 });

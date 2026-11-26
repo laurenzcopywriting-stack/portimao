@@ -404,3 +404,70 @@ html:not(.js) [data-reservar] { display: none !important; }
   .handyleiste__tel { display: none; }
   .res-offen .handyleiste { display: none; }
 }
+
+/* =================================================================
+   Familie Azulejo (Pastelaria Arade): die gekachelte Eingangstür als Motiv
+   ================================================================= */
+.fam-azulejo { --kachel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f6f8fb'/%3E%3Cg fill='%231f4e9c'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='40' cy='0' r='8'/%3E%3Ccircle cx='0' cy='40' r='8'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Cpath d='M20 7 L24.5 20 L20 33 L15.5 20Z'/%3E%3Cpath d='M7 20 L20 15.5 L33 20 L20 24.5Z'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3' fill='%23f6f8fb'/%3E%3Cg fill='none' stroke='%231f4e9c' stroke-width='1.6'%3E%3Ccircle cx='0' cy='0' r='12.5'/%3E%3Ccircle cx='40' cy='0' r='12.5'/%3E%3Ccircle cx='0' cy='40' r='12.5'/%3E%3Ccircle cx='40' cy='40' r='12.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.falta { margin-top: 1.5rem; padding: 0.85rem 1rem 0.85rem 1.1rem; background: var(--surface); border-left: 6px solid var(--accent); max-width: 46ch; font-weight: 600; }
+.falta--klein { margin-top: 0.75rem; font-size: var(--klein); font-weight: 400; }
+
+/* Aufmacher: Text links, Tür rechts */
+.held--portal { padding: clamp(1.5rem, 4vh, 3rem) var(--rand) var(--luft); overflow: hidden; }
+.bewegt .held--portal { min-height: 100svh; padding-bottom: clamp(1.5rem, 4vh, 3rem); }
+.portal-spalte { justify-self: center; width: min(100%, 30rem); }
+.portal-buehne { display: grid; grid-template-columns: 5fr 5fr; gap: var(--rand); align-items: center; min-height: calc(100svh - 8rem); }
+.held--portal .held__titel { font-size: clamp(2.8rem, min(6.4vw, 12vh), 7rem); }
+.portal { width: 100%; transform-origin: 50% 58%; position: relative; z-index: 3; }
+.portal__schild { display: grid; justify-items: center; gap: 0.2rem; padding: 0.9rem 1rem 0.8rem; background: #f6f8fb; color: #1f4e9c; text-align: center; margin: 0; }
+.portal__name { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); line-height: 1; letter-spacing: -0.01em; }
+.portal__zeile { font-family: var(--display); font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem); line-height: 1.1; }
+.portal__rahmen { background: var(--kachel) 0 0 / 44px 44px; padding: 44px 44px 0; }
+.portal__tuer { border-radius: 999px 999px 0 0; overflow: hidden; aspect-ratio: 3 / 4; background: #0f1f3d; }
+.portal__bild { width: 100%; height: 100%; }
+.portal__bild img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Geschichte: die Jahreszahl läuft beim Scrollen zurück */
+.geschichte { display: grid; grid-template-columns: 6fr 5fr; gap: 2rem var(--rand); align-items: start; padding: var(--luft) var(--rand); background: var(--field); color: var(--field-ink); overflow-x: clip; }
+.geschichte__jahr { margin: 0; font-family: var(--display); font-weight: var(--display-gewicht); letter-spacing: -0.05em; line-height: 0.8; font-size: clamp(6rem, 22vw, 20rem); font-variant-numeric: tabular-nums; }
+.bewegt .geschichte__jahr { position: sticky; top: 18vh; }
+.geschichte__text h2 { margin-bottom: 1.5rem; }
+.geschichte__satz { font-size: var(--lead); line-height: 1.4; max-width: 34ch; margin-bottom: 2.5rem; }
+.marcos { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
+.marco { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: baseline; }
+.marco__ano { font-family: var(--display); font-weight: var(--display-gewicht); font-size: var(--mitte); line-height: 1; }
+.marco p { max-width: 36ch; }
+.marco--falta p { opacity: 0.85; font-style: italic; }
+.geschichte .falta { background: rgba(255, 255, 255, 0.12); border-left-color: currentColor; }
+
+/* Salão */
+.salao { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem var(--rand); padding: var(--luft) var(--rand); align-items: center; }
+.salao__bild--0 .m { aspect-ratio: 9 / 11; border-radius: 999px 999px 0 0; }
+.salao__text p { font-size: var(--lead); line-height: 1.4; max-width: 36ch; margin-top: 1.5rem; }
+.salao__factos { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.85rem; }
+.salao__factos li { position: relative; padding-left: 2.2rem; font-weight: 600; }
+.salao__factos li::before { content: ""; position: absolute; left: 0; top: 0.1em; width: 1.3rem; height: 1.3rem; background: var(--kachel) 0 0 / 100% 100%; }
+.salao__klein { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); max-width: 46rem; justify-self: end; width: 100%; }
+.salao__klein .m { aspect-ratio: 1; }
+
+/* Encomendas: ein Kachelband */
+.encomendas { display: grid; grid-template-columns: 6fr 5fr; gap: 2rem var(--rand); align-items: end; padding: var(--luft) var(--rand); background: var(--accent); color: var(--accent-ink); position: relative; }
+.encomendas::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--kachel) 0 0 / 22px 22px; }
+.encomendas p { font-size: var(--lead); line-height: 1.4; max-width: 34ch; }
+.encomendas__taten { margin-top: 1.75rem; }
+.encomendas .knopf--tinte { background: #f6f8fb; color: #0f1f3d; }
+.encomendas :focus-visible { outline-color: currentColor; }
+
+@media (max-width: 60rem) {
+  .portal-buehne, .geschichte, .salao, .encomendas { grid-template-columns: 1fr; }
+  .portal-buehne { min-height: 0; }
+  .portal-spalte { width: min(82%, 26rem); }
+  .bewegt .geschichte__jahr { position: static; }
+  .salao__klein { justify-self: stretch; }
+}
+@media (max-width: 40rem) {
+  .held--portal .held__titel { font-size: 12vw; }
+  .portal__rahmen { background-size: 32px 32px; padding: 32px 32px 0; }
+  .geschichte__jahr { font-size: 34vw; }
+  .marco { grid-template-columns: 4.25rem 1fr; }
+}
