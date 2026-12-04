@@ -128,6 +128,25 @@ html[data-lingua="pt"] [lang="en"], html[data-lingua="en"] [lang="pt"] { display
 .held--galerie .held__text { display: grid; grid-template-columns: 6fr 5fr; gap: 1.5rem var(--rand); align-items: end; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 .held--galerie .held__titel { margin-bottom: 0; }
 
+/* Ria (Alvor): Kalkweiß, ein Bild im Hochformat, unten die Barra – der farbige Sockel der Häuser – mit dem Namen */
+.held--ria { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "text bild" "barra barra"; column-gap: var(--rand); padding: clamp(1rem, 3vh, 2.5rem) var(--rand) 0; height: calc(100svh - 7.6rem); min-height: 36rem; }
+.spiegel .held--ria { grid-template-columns: 5fr 7fr; grid-template-areas: "bild text" "barra barra"; }
+.held--ria .held__text { grid-area: text; align-self: center; padding-block: clamp(1rem, 4vh, 3rem); }
+.held--ria .held__titel { font-size: clamp(3rem, min(7vw, 11vh), 8.25rem); }
+.held--ria .held__satz { max-width: 38ch; }
+.held--ria .held__hinweis { margin: -1.25rem 0 1.5rem; }
+.held--ria .offen { margin: -0.5rem 0 1.5rem; }
+.held--ria .held__bild { grid-area: bild; position: relative; overflow: hidden; min-height: 0; background: var(--surface); }
+.held--ria .held__zoom { position: absolute; inset: 0; }
+.held--ria .held__zoom img { width: 100%; height: 100%; object-fit: cover; }
+.held__hinweis { margin-top: 1.25rem; font-size: var(--klein); color: var(--muted); }
+.held--ria .held__barra { grid-area: barra; margin: 0 calc(-1 * var(--rand)); padding: clamp(1rem, 2.4vw, 2rem) var(--rand) 0; background: var(--field); color: var(--field-ink); overflow: hidden; }
+.held__name { margin: 0 0 -0.12em; font-family: var(--display); font-weight: var(--display-gewicht); letter-spacing: -0.02em; line-height: 0.9; white-space: nowrap; font-size: min(22svh, calc((100vw - 2 * var(--rand)) / var(--nn, 6) * 1.7)); }
+.var-ria .knopf--zweit { color: var(--ink); }
+.var-ria .k--kopf h3 { color: var(--ink); }
+.var-ria .satz-abschnitt { background: var(--bg); }
+.bewegt .held--ria .held__zoom img { will-change: transform; }
+
 /* ---------- Auf einen Blick ---------- */
 .blick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--rand); padding: clamp(3rem, 7vw, 6rem) var(--rand); background: var(--field); color: var(--field-ink); }
 .fam-kino .blick { background: var(--surface); color: var(--ink); }
@@ -274,6 +293,9 @@ a.blick__wert:hover { text-decoration: underline; text-decoration-thickness: 3px
 @media (max-width: 60rem) {
   .kopf__nav { display: none; }
   .held--plakat .held__unten, .held--blatt { grid-template-columns: 1fr; }
+  .held--ria, .spiegel .held--ria { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "bild" "barra" "text"; height: auto; padding-top: 0; }
+  .held--ria .held__bild { aspect-ratio: 16 / 11; margin: 0 calc(-1 * var(--rand)); }
+  .held--ria .held__text { padding-block: 2rem 3.5rem; }
   .held--plakat .held__form { justify-self: start; width: min(88%, 30rem); }
   .held--blatt .held__titel { font-size: clamp(2.8rem, min(6.2vw, 12vh), 7rem); }
 .held--blatt .held__paar { max-width: 34rem; }
@@ -293,6 +315,10 @@ a.blick__wert:hover { text-decoration: underline; text-decoration-thickness: 3px
   .kopf { padding-block: 0.75rem; }
   .kopf .knopf { display: none; }
   .held--kino { min-height: calc(100svh - 9rem); }
+  .held--ria, .spiegel .held--ria { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "bild" "barra" "text"; height: auto; min-height: 0; padding-top: 0; }
+  .held--ria .held__bild { min-height: 0; aspect-ratio: 4 / 4.2; margin: 0 calc(-1 * var(--rand)); }
+  .held--ria .held__text { padding-block: 1.75rem 3.5rem; }
+  .held--ria .held__titel { font-size: 13vw; }
   .held--kino .held__titel { font-size: 13.5vw; }
   .held--plakat .held__titel { font-size: 12.5vw; white-space: normal; }
   .held--plakat .held__titel .zeile:nth-child(2) { padding-left: 8vw; }
@@ -370,6 +396,11 @@ html:not(.js) [data-reservar] { display: none !important; }
 .res__zeit { min-height: 3rem; border: 0; background: var(--surface); color: var(--ink); font: 600 var(--text)/1 "Figtree", sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; transition: background-color 0.15s; }
 
 .res__notiz { margin-top: 0.75rem; max-width: 46ch; }
+.res__optionen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0.5rem; }
+.res__opt { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; min-height: 3.25rem; padding: 0.75rem 0.9rem; border: 0; background: var(--surface); color: var(--ink); text-align: left; font: 600 var(--text)/1.25 "Figtree", sans-serif; cursor: pointer; touch-action: manipulation; transition: background-color 0.15s; }
+.res__opt-name { min-width: 0; overflow-wrap: anywhere; }
+.res__opt-info { flex: none; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.res__whats { max-width: 52ch; padding: 1rem 1.1rem; border-left: 4px solid var(--accent); background: var(--bg); white-space: pre-wrap; }
 .res__fehler { color: inherit; font-weight: 600; min-height: 0; }
 .res__fehler:not(:empty) { padding: 0.5rem 0.75rem; background: var(--field); color: var(--field-ink); }
 .fam-kino .res__fehler:not(:empty) { background: var(--accent); color: var(--accent-ink); }
@@ -389,12 +420,15 @@ html:not(.js) [data-reservar] { display: none !important; }
 .res__demo { padding: 1rem 1.1rem; background: var(--surface); max-width: 52ch; }
 .res :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fam-kino .res, .fam-kino .res__kopf { background: var(--surface); }
-.fam-kino .res__tag, .fam-kino .res__zeit, .fam-kino .res__plusminus, .fam-kino .res__zu, .fam-kino .res__eingabe input, .fam-kino .res__eingabe textarea, .fam-kino .res__demo { background: var(--bg); }
+.fam-kino .res__tag, .fam-kino .res__zeit, .fam-kino .res__opt, .fam-kino .res__plusminus, .fam-kino .res__zu, .fam-kino .res__eingabe input, .fam-kino .res__eingabe textarea, .fam-kino .res__demo { background: var(--bg); }
 /* Zustände zuletzt und mit .res davor, damit keine Familienfarbe sie überstimmt */
-.res .res__tag[aria-pressed="true"], .res .res__zeit[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.res .res__tag[aria-pressed="true"], .res .res__zeit[aria-pressed="true"], .res .res__opt[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .res .res__tag[aria-pressed="true"] .res__tag-mo { color: inherit; }
+.res .res__opt[aria-pressed="true"] .res__opt-info, .res .res__opt:hover .res__opt-info { color: inherit; opacity: 0.85; }
+.res .res__opt:hover:not([aria-pressed="true"]) { background: var(--ink); color: var(--bg); }
+.res .res__opt:hover:not([aria-pressed="true"]) .res__opt-info { color: inherit; }
 .res .res__zeit:hover:not([aria-pressed="true"]), .res .res__plusminus:hover:not(:disabled), .res .res__zu:hover { background: var(--ink); color: var(--bg); }
-@media (prefers-reduced-motion: reduce) { .res[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .res[open] { animation: none; } .handyleiste, .rufleiste { transition: none; } }
 
 @media (max-width: 40rem) {
   .res { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; }
@@ -404,6 +438,8 @@ html:not(.js) [data-reservar] { display: none !important; }
   .handyleiste__res { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.5rem 1.4rem; border: 3px solid var(--bg); border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 var(--text)/1 "Figtree", sans-serif; cursor: pointer; touch-action: manipulation; }
   .handyleiste__tel { display: none; }
   .res-offen .handyleiste { display: none; }
+  .handyleiste, .rufleiste { transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s; }
+  .schwebe--weg { opacity: 0; visibility: hidden; transform: translateY(1rem); pointer-events: none; }
 }
 
 /* =================================================================

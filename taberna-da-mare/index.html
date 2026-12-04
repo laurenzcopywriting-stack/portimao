@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#11251a">
 <link rel="preload" href="../vendor/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/v2.css?v=14">
+<link rel="stylesheet" href="../assets/v2.css?v=19">
 <style>:root{color-scheme:dark;--bg:#11251a;--surface:#213429;--ink:#f2f5f0;--muted:#c0c7c1;--accent:#3f8258;--accent-ink:#ffffff;--field:#f2f5f0;--field-ink:#11251a;--accent-text:#78a788}</style>
 </head>
 <body>
@@ -70,7 +70,7 @@
 </footer>
 </div></div>
 <div class="handyleiste"><button type="button" class="handyleiste__res" data-reservar><span lang="pt">Reservar</span><span lang="en">Book a table</span></button><a class="handyleiste__tel" href="tel:+351282414614"><span lang="pt">Ligar</span><span lang="en">Call</span></a></div>
-<dialog class="res" id="reserva" aria-labelledby="res-titel">
+<dialog class="res res--mesa" id="reserva" data-modo="mesa" aria-labelledby="res-titel">
 <form class="res__form" novalidate>
 <div class="res__kopf">
 <p class="res__wo" translate="no">Taberna da Maré</p>
@@ -79,13 +79,11 @@
 <ol class="res__schritte"><li data-s="1" aria-current="step"><span lang="pt">Quando</span><span lang="en">When</span></li><li data-s="2"><span lang="pt">Os seus dados</span><span lang="en">Your details</span></li><li data-s="3"><span lang="pt">Pedido</span><span lang="en">Request</span></li></ol>
 </div>
 <section class="res__teil" data-teil="1">
-<fieldset class="res__feld"><legend><span lang="pt">Dia</span><span lang="en">Day</span></legend><div class="res__tage" data-tage></div></fieldset>
-<fieldset class="res__feld res__gaeste"><legend><span lang="pt">Pessoas</span><span lang="en">Guests</span></legend>
+<fieldset class="res__feld"><legend><span lang="pt">Dia</span><span lang="en">Day</span></legend><div class="res__tage" data-tage></div></fieldset><fieldset class="res__feld res__gaeste"><legend><span lang="pt">Pessoas</span><span lang="en">Guests</span></legend>
 <div class="res__zaehler"><button type="button" class="res__plusminus" data-weniger><span aria-hidden="true">−</span><span class="nur-vorleser"><span lang="pt">Menos uma pessoa</span><span lang="en">One guest fewer</span></span></button>
 <output class="res__zahl" data-n aria-live="polite">2</output>
 <button type="button" class="res__plusminus" data-mehr><span aria-hidden="true">+</span><span class="nur-vorleser"><span lang="pt">Mais uma pessoa</span><span lang="en">One guest more</span></span></button></div>
-<p class="res__notiz" data-gruppe hidden><span lang="pt">Grupos acima de 10 pessoas: ligue-nos, preparamos a mesa.</span><span lang="en">Groups of more than 10: call us and we will set the table.</span></p></fieldset>
-<fieldset class="res__feld"><legend><span lang="pt">Hora</span><span lang="en">Time</span></legend><div class="res__zeiten" data-zeiten></div>
+<p class="res__notiz" data-gruppe hidden><span lang="pt">Grupos acima de 10 pessoas: ligue-nos, preparamos a mesa.</span><span lang="en">Groups of more than 10: call us and we will set the table.</span></p></fieldset><fieldset class="res__feld"><legend><span lang="pt">Hora</span><span lang="en">Time</span></legend><div class="res__zeiten" data-zeiten></div>
 <p class="res__notiz" data-zu-tag hidden><span lang="pt">Neste dia já não há horários.</span><span lang="en">No times left on this day.</span></p>
 <p class="res__notiz" data-unbekannt hidden><span lang="pt">Horário ainda por confirmar pela casa.</span><span lang="en">Hours still to be confirmed by the house.</span></p></fieldset>
 <p class="res__fehler" data-fehler-1 aria-live="assertive"></p>
@@ -94,16 +92,14 @@
 <section class="res__teil" data-teil="2" hidden>
 <p class="res__auswahl" data-auswahl></p>
 <div class="res__eingaben">
-<div class="res__eingabe"><label for="res-nome"><span lang="pt">Nome</span><span lang="en">Name</span></label><input id="res-nome" name="nome" type="text" autocomplete="name" required aria-describedby="res-nome-f"><p class="res__fehler" id="res-nome-f"></p></div>
-<div class="res__eingabe"><label for="res-tel"><span lang="pt">Telemóvel</span><span lang="en">Mobile phone</span></label><input id="res-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+351 912 345 678…" required aria-describedby="res-tel-f"><p class="res__fehler" id="res-tel-f"></p></div>
-<div class="res__eingabe"><label for="res-mail"><span lang="pt">E-mail (opcional)</span><span lang="en">Email (optional)</span></label><input id="res-mail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" aria-describedby="res-mail-f"><p class="res__fehler" id="res-mail-f"></p></div>
-<div class="res__eingabe res__eingabe--breit"><label for="res-nota"><span lang="pt">Pedido especial (opcional)</span><span lang="en">Special request (optional)</span></label><textarea id="res-nota" name="nota" rows="3" autocomplete="off"></textarea></div>
+<div class="res__eingabe"><label for="res-nome"><span lang="pt">Nome</span><span lang="en">Name</span></label><input id="res-nome" name="nome" type="text" autocomplete="name" required aria-describedby="res-nome-f"><p class="res__fehler" id="res-nome-f"></p></div><div class="res__eingabe"><label for="res-tel"><span lang="pt">Telemóvel</span><span lang="en">Mobile phone</span></label><input id="res-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+351 912 345 678…" required aria-describedby="res-tel-f"><p class="res__fehler" id="res-tel-f"></p></div><div class="res__eingabe"><label for="res-mail"><span lang="pt">E-mail (opcional)</span><span lang="en">Email (optional)</span></label><input id="res-mail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" aria-describedby="res-mail-f"><p class="res__fehler" id="res-mail-f"></p></div><div class="res__eingabe res__eingabe--breit"><label for="res-nota"><span lang="pt">Pedido especial (opcional)</span><span lang="en">Special request (optional)</span></label><textarea id="res-nota" name="nota" rows="3" autocomplete="off"></textarea></div>
 </div>
 <div class="res__taten"><button type="button" class="verweis verweis--knopf" data-zurueck><span lang="pt">Voltar</span><span lang="en">Back</span></button><button type="submit" class="knopf"><span lang="pt">Pedir reserva</span><span lang="en">Request booking</span></button></div>
 </section>
 <section class="res__teil" data-teil="3" hidden tabindex="-1">
 <h3 class="res__danke"><span lang="pt">Pedido registado.</span><span lang="en">Request noted.</span></h3>
 <p class="res__zusammen" data-zusammen></p>
+
 <p class="res__demo"><span lang="pt">Isto é uma demonstração: nada foi enviado. No site final, o pedido chega ao restaurante e a confirmação segue por SMS ou e-mail.</span><span lang="en">This is a demo: nothing was sent. On the finished site the request reaches the restaurant and the confirmation follows by text or email.</span></p>
 <div class="res__taten"><button type="button" class="knopf" data-zu><span lang="pt">Fechar</span><span lang="en">Close</span></button></div>
 </section>
@@ -113,7 +109,7 @@
 <script src="../vendor/gsap/gsap.min.js" defer></script>
 <script src="../vendor/gsap/ScrollTrigger.min.js" defer></script>
 <script src="../vendor/gsap/ScrollSmoother.min.js" defer></script>
-<script src="../assets/v2.js?v=14" defer></script>
-<script src="../assets/reserva.js?v=14" defer></script>
+<script src="../assets/v2.js?v=19" defer></script>
+<script src="../assets/reserva.js?v=19" defer></script>
 </body>
 </html>

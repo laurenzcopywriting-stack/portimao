@@ -1,6 +1,8 @@
-/* Tischreservierung als Demo, nach dem Muster von allgarbe.pt: Tag, Personen, Uhrzeit,
-   dann Kontaktdaten, dann Zusammenfassung. Es wird nichts versendet und nichts gespeichert.
-   Tage und Uhrzeiten kommen aus den Öffnungszeiten der Seite (#zeiten-daten). */
+/* Buchungsdialog als Demo, nach dem Muster von allgarbe.pt. Drei Arten (data-modo):
+   mesa = Tag, Personen, Uhrzeit (Gastro); marcacao = Leistung, Tag, Uhrzeit (Salon);
+   pedido = Artikel, dann eine vorbereitete WhatsApp-Nachricht (Laden).
+   Es wird nichts versendet und nichts gespeichert. Tage und Uhrzeiten kommen aus den
+   Öffnungszeiten der Seite (#zeiten-daten). */
 (function () {
   'use strict';
   var dlg = document.getElementById('reserva');
@@ -11,7 +13,8 @@
   try { ZEITEN = JSON.parse(document.getElementById('zeiten-daten').textContent); } catch (e) {}
   var TAGE = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
   var STANDARD = [['12:00', '15:00'], ['19:00', '22:00']];
-  var wahl = { tag: null, zeit: null, n: 2 };
+  var modo = dlg.dataset.modo || 'mesa';
+  var wahl = { tag: null, zeit: null, n: 2, opt: null };
   var ausloeser = null;
 
   function sp() { return html.getAttribute('data-lingua') === 'en' ? 'en' : 'pt'; }
@@ -54,6 +57,7 @@
   var tageBox = dlg.querySelector('[data-tage]'), zeitBox = dlg.querySelector('[data-zeiten]');
 
   function zeichneTage() {
+    if (!tageBox) return;
     var h = heuteLissabon();
     tageBox.innerHTML = '';
     var wt = new Intl.DateTimeFormat(loc(), { weekday: 'short', timeZone: 'UTC' });
@@ -109,7 +113,20 @@
     box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset[attr] === wert)); });
   }
 
-  tageBox.addEventListener('click', function (e) {
+  var optBox = dlg.querySelector('[data-optionen]');
+  if (optBox) optBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.res__opt');
+    if (!b) return;
+    wahl.opt = b.dataset.wert;
+    markiere(optBox, wahl.opt, 'wert');
+    fehler1('');
+  });
+  function optName() {
+    var b = optBox && optBox.querySelector('[data-wert="' + wahl.opt + '"]');
+    return b ? b.dataset[sp()] : '';
+  }
+
+  if (tageBox) tageBox.addEventListener('click', function (e) {
     var b = e.target.closest('.res__tag');
     if (!b || b.disabled) return;
     wahl.tag = b.dataset.iso;
@@ -117,7 +134,7 @@
     zeichneZeiten();
     fehler1('');
   });
-  zeitBox.addEventListener('click', function (e) {
+  if (zeitBox) zeitBox.addEventListener('click', function (e) {
     var b = e.target.closest('.res__zeit');
     if (!b) return;
     wahl.zeit = b.dataset.zeit;
@@ -128,14 +145,17 @@
   /* Personen */
   var nOut = dlg.querySelector('[data-n]');
   function setzeN(n) {
+    if (!nOut) return;
     wahl.n = Math.max(1, Math.min(12, n));
     nOut.textContent = wahl.n;
     dlg.querySelector('[data-weniger]').disabled = wahl.n <= 1;
     dlg.querySelector('[data-mehr]').disabled = wahl.n >= 12;
     dlg.querySelector('[data-gruppe]').hidden = wahl.n <= 10;
   }
-  dlg.querySelector('[data-weniger]').addEventListener('click', function () { setzeN(wahl.n - 1); });
-  dlg.querySelector('[data-mehr]').addEventListener('click', function () { setzeN(wahl.n + 1); });
+  if (nOut) {
+    dlg.querySelector('[data-weniger]').addEventListener('click', function () { setzeN(wahl.n - 1); });
+    dlg.querySelector('[data-mehr]').addEventListener('click', function () { setzeN(wahl.n + 1); });
+  }
 
   /* Schritte */
   function zeigeTeil(n) {
@@ -143,38 +163,42 @@
     dlg.querySelectorAll('.res__schritte li').forEach(function (li) {
       if (li.dataset.s === String(n)) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
-    var ziel = n === 1 ? dlg.querySelector('.res__tag[aria-pressed="true"]') || dlg.querySelector('.res__tag:not(:disabled)')
+    var ziel = n === 1 ? dlg.querySelector('.res__opt[aria-pressed="true"]') || dlg.querySelector('.res__opt') || dlg.querySelector('.res__tag[aria-pressed="true"]') || dlg.querySelector('.res__tag:not(:disabled)')
       : n === 2 ? dlg.querySelector('#res-nome') : dlg.querySelector('[data-teil="3"]');
     if (ziel) ziel.focus();
     dlg.scrollTop = 0;
   }
   function fehler1(msg) { dlg.querySelector('[data-fehler-1]').textContent = msg; }
   function auswahlText() {
+    if (modo === 'pedido') return optName();
     var d = new Date(wahl.tag + 'T00:00:00Z');
     var dat = new Intl.DateTimeFormat(loc(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
-    var p = wahl.n === 1 ? tx('1 pessoa', '1 guest') : wahl.n + ' ' + tx('pessoas', 'guests');
+    var p = modo === 'marcacao' ? optName() : wahl.n === 1 ? tx('1 pessoa', '1 guest') : wahl.n + ' ' + tx('pessoas', 'guests');
     return p + ' · ' + dat + ' · ' + wahl.zeit;
   }
   dlg.querySelector('[data-weiter]').addEventListener('click', function () {
-    if (!wahl.tag) { fehler1(tx('Escolha um dia.', 'Choose a day.')); return; }
-    if (!wahl.zeit) { fehler1(tx('Escolha uma hora.', 'Choose a time.')); var z = zeitBox.querySelector('button'); if (z) z.focus(); return; }
+    if (optBox && wahl.opt === null) { fehler1(modo === 'pedido' ? tx('Escolha um artigo.', 'Choose an item.') : tx('Escolha um serviço.', 'Choose a service.')); var o = optBox.querySelector('button'); if (o) o.focus(); return; }
+    if (tageBox && !wahl.tag) { fehler1(tx('Escolha um dia.', 'Choose a day.')); return; }
+    if (zeitBox && !wahl.zeit) { fehler1(tx('Escolha uma hora.', 'Choose a time.')); var z = zeitBox.querySelector('button'); if (z) z.focus(); return; }
     dlg.querySelector('[data-auswahl]').textContent = auswahlText();
     zeigeTeil(2);
   });
   dlg.querySelector('[data-zurueck]').addEventListener('click', function () { zeigeTeil(1); });
 
+  var FELDER = ['res-nome', 'res-tel', 'res-mail'].filter(function (id) { return dlg.querySelector('#' + id); });
   function feldFehler(id, msg) {
     var f = dlg.querySelector('#' + id), p = dlg.querySelector('#' + id + '-f');
+    if (!f) return true;
     p.textContent = msg;
     if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
     return !msg;
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var nome = form.nome.value.trim(), tel = form.telefone.value.replace(/[^\d+]/g, ''), mail = form.email.value.trim();
+    var nome = form.nome.value.trim(), tel = form.telefone ? form.telefone.value.replace(/[^\d+]/g, '') : '', mail = form.email ? form.email.value.trim() : '';
     var ok = [
       feldFehler('res-nome', nome.length < 2 ? tx('Indique o seu nome.', 'Please enter your name.') : ''),
-      feldFehler('res-tel', tel.replace(/\D/g, '').length < 9 ? tx('Indique um número com pelo menos 9 dígitos, por exemplo +351 912 345 678.', 'Enter a number with at least 9 digits, for example +351 912 345 678.') : ''),
+      feldFehler('res-tel', form.telefone && tel.replace(/\D/g, '').length < 9 ? tx('Indique um número com pelo menos 9 dígitos, por exemplo +351 912 345 678.', 'Enter a number with at least 9 digits, for example +351 912 345 678.') : ''),
       feldFehler('res-mail', mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? tx('Verifique o e-mail, por exemplo nome@exemplo.pt.', 'Check the email, for example name@example.com.') : '')
     ];
     if (ok.indexOf(false) >= 0) {
@@ -183,9 +207,14 @@
       return;
     }
     dlg.querySelector('[data-zusammen]').textContent = auswahlText() + ' · ' + nome;
+    var wa = dlg.querySelector('[data-whats]');
+    if (wa) {
+      var nota = form.nota.value.trim();
+      wa.textContent = tx('Olá! Tenho interesse em: ', 'Hello! I am interested in: ') + optName() + '.' + (nota ? ' ' + nota : '') + ' ' + tx('Obrigado, ', 'Thank you, ') + nome + '.';
+    }
     zeigeTeil(3);
   });
-  ['res-nome', 'res-tel', 'res-mail'].forEach(function (id) {
+  FELDER.forEach(function (id) {
     dlg.querySelector('#' + id).addEventListener('input', function () { feldFehler(id, ''); });
   });
 
@@ -194,7 +223,9 @@
   function oeffnen(e) {
     ausloeser = e && e.currentTarget || null;
     form.reset();
-    ['res-nome', 'res-tel', 'res-mail'].forEach(function (id) { feldFehler(id, ''); });
+    FELDER.forEach(function (id) { feldFehler(id, ''); });
+    wahl.opt = null;
+    if (optBox) markiere(optBox, null, 'wert');
     fehler1('');
     wahl.zeit = null;
     setzeN(2);
@@ -218,7 +249,7 @@
   new MutationObserver(function () {
     if (!dlg.open) return;
     zeichneTage();
-    if (!dlg.querySelector('[data-teil="2"]').hidden && wahl.tag && wahl.zeit) dlg.querySelector('[data-auswahl]').textContent = auswahlText();
+    if (!dlg.querySelector('[data-teil="2"]').hidden && (modo === 'pedido' ? wahl.opt !== null : wahl.tag && wahl.zeit)) dlg.querySelector('[data-auswahl]').textContent = auswahlText();
   }).observe(html, { attributes: true, attributeFilter: ['data-lingua'] });
 
   /* Direktaufruf über #reservar */

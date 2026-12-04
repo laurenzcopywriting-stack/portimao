@@ -70,6 +70,19 @@
 
   /* ---------- Bewegung ---------- */
   var belegt = new Map();
+  /* Ria: der Name im Sockel genau so breit wie die Seite (auch ohne Bewegung) */
+  function passeName() {
+    document.querySelectorAll('.held__name').forEach(function (el) {
+      el.style.fontSize = '';
+      var box = el.parentNode, cs = getComputedStyle(box);
+      var soll = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (el.scrollWidth > 0) el.style.fontSize = Math.min(parseFloat(getComputedStyle(el).fontSize) * soll / el.scrollWidth, window.innerHeight * 0.22, window.innerWidth * 0.5) + 'px';
+    });
+  }
+  passeName();
+  window.addEventListener('resize', passeName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(passeName);
+
   function bewegung() {
     var gsap = window.gsap, ST = window.ScrollTrigger;
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,6 +124,10 @@
         von: { scale: 1.18, yPercent: 0 }, bis: { scale: 1, yPercent: 14 }, gegen: 'kino-text' },
       { name: 'kino-text', ziel: '.held--kino .held__text', driver: '.held--kino', start: 'top top', end: 'bottom top',
         von: { yPercent: 0, opacity: 1 }, bis: { yPercent: -45, opacity: 0 }, gegen: 'kino-bild' },
+      { name: 'ria-bild', ziel: '.held--ria .held__zoom', driver: '.held--ria', start: 'top top', end: 'bottom top',
+        von: { scale: 1.14, yPercent: 0 }, bis: { scale: 1, yPercent: 8 }, gegen: 'ria-name' },
+      { name: 'ria-name', ziel: '.held--ria .held__name', driver: '.held--ria', start: 'top top', end: 'bottom top',
+        von: { xPercent: 0 }, bis: { xPercent: -9 }, gegen: 'ria-bild' },
       { name: 'plakat-zeile-1', ziel: '.held--plakat .held__titel .zeile:nth-child(1)', driver: '.held--plakat', start: 'top top', end: 'bottom top',
         von: { x: 0 }, bis: { x: vw(-16) }, gegen: 'plakat-zeile-2' },
       { name: 'plakat-zeile-2', ziel: '.held--plakat .held__titel .zeile:nth-child(2)', driver: '.held--plakat', start: 'top top', end: 'bottom top',
@@ -251,7 +268,7 @@
     /* Einstieg der Überschrift: das einzige, was nicht am Scroll hängt */
     gsap.fromTo('.held__titel .wort', { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07, delay: 0.15 });
 
-    var neu = function () { ST.refresh(); };
+    var neu = function () { passeName(); ST.refresh(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(neu);
     window.addEventListener('load', neu);
   }
@@ -268,5 +285,26 @@
       } catch (e2) {}
     }
   }
+  /* Schwebende Taste am Handy (Buchen oder Anrufen): taucht beim Runterscrollen ab, damit sie beim
+     Lesen nichts verdeckt, kommt beim Hochscrollen zurück, und bleibt weg, solange eigene Tasten im
+     Bild sind (Aufmacher, Überblick, Kontakt, Fuß). Ohne Skript steht sie einfach. */
+  function schwebeTaste() {
+    var leiste = document.querySelector('.handyleiste, .rufleiste');
+    if (!leiste || !('IntersectionObserver' in window)) return;
+    var sicht = new Set(), runter = false, letzte = window.scrollY;
+    function setze() { leiste.classList.toggle('schwebe--weg', sicht.size > 0 || runter); }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) sicht.add(e.target); else sicht.delete(e.target); });
+      setze();
+    });
+    document.querySelectorAll('.held, .blick, #contacto, .fuss').forEach(function (el) { io.observe(el); });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (Math.abs(y - letzte) < 8) return;
+      runter = y > letzte; letzte = y; setze();
+    }, { passive: true });
+  }
+
+  schwebeTaste();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', los); else los();
 })();
